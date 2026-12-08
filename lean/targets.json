@@ -24,6 +24,30 @@
           "value": "六字母回返词计数控制 Pascadi 的非阿贝尔放大法中用于估计 Kloosterman 双线性和的第六矩。附录 A 的引理 A.3 给出相应阶的下界。猜想的上界检验对角项和体积项是否已能在次幂因子以内控制全部回返。"
         }
       },
+      "review": {
+        "boundary_cases": "The modulus one, composite centers, nonintegral widths, equal widths, integral endpoints, zero letters and repeated residues all have their source meanings.",
+        "correspondence": {
+          "conclusion": "For q = 6 equation (6.2) requires the count to be at most C c^ε (H₂² + (H₁H₂)³/c³).",
+          "correspondence": "Multiplying T^x and S gives step, whose determinant is one. Uniqueness of the scalar center witness and exact floor-interval membership give the same integer-tuple count. The two languages agree with the frozen Lean target.",
+          "definitions": "Equations (3.15), (3.16), and (3.18) give PSL₂, its full scalar kernel, and T and S. The frozen texts and Lean use the six ordered signed integer letters with alternating parameters.",
+          "hypotheses": "The modulus is any positive natural number. The two residues are units and the real widths satisfy 1 ≤ H₁ ≤ H₂ ≤ Ac for fixed A ≥ 1. For every ε > 0, C is chosen before these varying data.",
+          "reviewer": "site-review-yyGwCURANjiQvOzGVW_4n6djXoeyktbUZkHr5ho-GbA",
+          "scope": "The all-even-length conjecture implies this case. The source highlights the middle range for q = 6, 8, 10. The six-letter statement preserves the full width interval, with partial results credited at their actual scope.",
+          "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2, §6, Conjecture 6.1 at q = 6, equations (6.1) and (6.2), with the median-range remark at Thmremarkx16.p2.1."
+        },
+        "dependencies": "The exact Git Target.lean elaborated under Lean 4.35.0, Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679, and the matching pinned Mathlib dependency cache. It uses elementary matrix operations, residue rings, real powers and finite boxes.",
+        "domains": "The residue ring is ZMod c with c positive. Widths and constants are real, the indices are Fin 6, and the letters are integers before reduction.",
+        "evidence": {
+          "audit_sha256": "5bfa0165c6e261b97dcb24edace8b0539213727d074e63a3109f8a06a3591b39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7a8b260f42d171f514ceed7479820023c3d6c50ef41762580fe6ef36753ff1d"
+        },
+        "nonvacuity": "For c > 0 and both coefficients equal to one, H₁ = H₂ = 1 is admissible, and the all-zero tuple has product S⁶ = −I.",
+        "preparer": "site-publication-c028685df3b26840896ff7ac288b49197795f907",
+        "reviewer": "site-review-yyGwCURANjiQvOzGVW_4n6djXoeyktbUZkHr5ho-GbA",
+        "source_sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb",
+        "target_digest": "088c675243207a602fba1ef5fdb0366ca84040986a5f5ad64703fc87cd6e3058"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "c028685df3b26840896ff7ac288b49197795f907",
         "sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "088c675243207a602fba1ef5fdb0366ca84040986a5f5ad64703fc87cd6e3058"
     }
   }
