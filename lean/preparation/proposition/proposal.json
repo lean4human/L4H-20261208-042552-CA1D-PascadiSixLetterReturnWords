@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two coefficients are independent units modulo c.",
+      "id": "coefficient-domain",
+      "lean_fragment": "0 < c → IsUnit a₁ → IsUnit a₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T^{a_1 h_1}S\\,T^{a_2 h_2}S\\,T^{a_1 h_3}S\\,T^{a_2 h_4}S\\,T^{a_1 h_5}S\\,T^{a_2 h_6}S=I",
+      "id": "alternating-word",
+      "lean_fragment": "step (a₁ * (h 0 : ZMod c)) * step (a₂ * (h 1 : ZMod c)) *\n    step (a₁ * (h 2 : ZMod c)) * step (a₂ * (h 3 : ZMod c)) *\n    step (a₁ * (h 4 : ZMod c)) * step (a₂ * (h 5 : ZMod c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the full center consists of the matrices $\\gamma I$ with $\\gamma\\in R$ and $\\gamma^2=1$.",
+      "id": "full-center",
+      "lean_fragment": "∃ γ : ZMod c, γ ^ 2 = 1 ∧ word a₁ a₂ h = !![γ, 0; 0, γ]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "count the ordered integer tuples $(h_1,\\ldots,h_6)$ with $|h_i|\\le H_1$ for odd $i$ and $|h_i|\\le H_2$ for even $i$",
+      "id": "signed-integer-box",
+      "lean_fragment": "let box := Fintype.piFinset fun i : Fin 6 =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋) ⌊H⌋\n  exact (box.filter (isReturn a₁ a₂)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le C_{A,\\varepsilon}c^\\varepsilon\n\\left(H_2^2+\\frac{(H_1H_2)^3}{c^3}\\right).",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "∀ (A ε : ℝ), 1 ≤ A → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ) (a₁ a₂ : ZMod c) (H₁ H₂ : ℝ),\n        0 < c → IsUnit a₁ → IsUnit a₂ →\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ A * (c : ℝ) →\n        (PascadiSix.returnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ 2 + (H₁ * H₂) ^ 3 / (c : ℝ) ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c028685df3b26840896ff7ac288b49197795f907",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full width range of the q = 6 specialization of equations (6.1) and (6.2). It asks for a uniform upper bound for every positive modulus and both unit parameters. At equal widths c^(3/4), Proposition 6.2 gives an upper bound at scale c² up to a subpower factor, while the conjectured scale is c^(3/2).",
+      "credit": "Alexandru Pascadi posed the conjecture in arXiv:2511.08445v1 (2025), Conjecture 6.2. The fixed v2 source numbers it Conjecture 6.1 and gives the weaker upper bound in Proposition 6.2 and a matching lower bound in Appendix A, Lemma A.3. The following §6 remark relates prime moduli to computations of Ilya D. Shkredov, reference [47], Lemma 15. TrureTuring supplies the fixed-middle completion estimate and the restricted all-center prime-cube count at the cited revision.",
+      "motivation": "The sixth-moment estimate in Pascadi’s amplification method uses the count of six alternating letters returning to the identity in the full projective quotient. The natural scale combines the diagonal term and the term coming from the size of the group.",
+      "statement": "Let $c$ be a positive integer and $R=\\mathbb Z/c\\mathbb Z$. Put\n$$\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\qquad (x\\in R).\n$$\nUse $\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))$, where the full center consists of the matrices $\\gamma I$ with $\\gamma\\in R$ and $\\gamma^2=1$.\n\nFor $a_1,a_2\\in R^\\times$ and real $1\\le H_1\\le H_2$, let $N_6(c,a_1,a_2;H_1,H_2)$ count the ordered integer tuples $(h_1,\\ldots,h_6)$ with $|h_i|\\le H_1$ for odd $i$ and $|h_i|\\le H_2$ for even $i$ that satisfy\n$$\nT^{a_1 h_1}S\\,T^{a_2 h_2}S\\,T^{a_1 h_3}S\\,T^{a_2 h_4}S\\,T^{a_1 h_5}S\\,T^{a_2 h_6}S=I\n\\quad\\text{in }\\mathrm{PSL}_2(R).\n$$\nThe exponents are taken in $R$. Distinct integer tuples count separately even when their coordinate residues coincide.\n\nPascadi conjectures that for every fixed $A\\ge1$ and every $\\varepsilon>0$ there is $C_{A,\\varepsilon}>0$ such that, uniformly for all $c,a_1,a_2,H_1,H_2$ as above with $H_2\\le Ac$,\n$$\nN_6(c,a_1,a_2;H_1,H_2)\n\\le C_{A,\\varepsilon}c^\\varepsilon\n\\left(H_2^2+\\frac{(H_1H_2)^3}{c^3}\\right).\n$$\nThis is the $q=6$ case of (6.2). Proposition 6.2 proves the weaker bound with $(H_1H_2)^2/c$ in the second term. The remark after it obtains the conjectured bound when $H_1^2\\ll c$ or when $H_1,H_2\\asymp c$. The intervening range still requires a uniform estimate.",
+      "title": "Pascadi’s Conjecture 6.1 for six-letter return words"
+    },
+    "zh": {
+      "contribution": "这里登记式 (6.1)–(6.2) 的 q = 6 情形，保留任意正模数、两单位与原式完整宽度范围。两宽取 c 的四分之三次幂时，命题 6.2 的上界在次幂因子外为 c²，猜想所需尺度为 c 的二分之三次幂。",
+      "credit": "Alexandru Pascadi 于 2025 年在 arXiv:2511.08445v1 的猜想 6.2 提出此猜想。固定的 v2 编为猜想 6.1，命题 6.2 给出较弱上界，附录 A 引理 A.3 给出匹配下界。§6 评注将素数模数情形联系到 Ilya D. Shkredov 的计算，见 [47] 引理 15。TrureTuring 在所引提交给出固定中间坐标的补全估计与受限的素数立方全中心计数。",
+      "motivation": "Pascadi 的非阿贝尔放大法用六个交替字母在全中心商中回返恒等元的计数控制第六矩。目标上界中的两项分别对应对角解的贡献与群大小给出的计数尺度。",
+      "statement": "设 $c$ 为任意正整数，$R=\\mathbb Z/c\\mathbb Z$。设\n$$\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\qquad (x\\in R).\n$$\n采用全中心商 $\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))$，其中全中心由满足 $\\gamma\\in R$、$\\gamma^2=1$ 的标量矩阵 $\\gamma I$ 组成。\n\n给定 $a_1,a_2\\in R^\\times$ 和实数 $1\\le H_1\\le H_2$，令 $N_6(c,a_1,a_2;H_1,H_2)$ 表示满足下式的有序整数元组 $(h_1,\\ldots,h_6)$ 的数目，奇数位置满足 $|h_i|\\le H_1$，偶数位置满足 $|h_i|\\le H_2$。\n$$\nT^{a_1 h_1}S\\,T^{a_2 h_2}S\\,T^{a_1 h_3}S\\,T^{a_2 h_4}S\\,T^{a_1 h_5}S\\,T^{a_2 h_6}S=I\n\\quad\\text{于 }\\mathrm{PSL}_2(R).\n$$\n指数在 $R$ 中取值。逐坐标同余的不同整数元组分别计数。\n\nPascadi 猜想，对每个固定的 $A\\ge1$ 及每个 $\\varepsilon>0$，存在 $C_{A,\\varepsilon}>0$，使得对上述满足 $H_2\\le Ac$ 的所有 $c,a_1,a_2,H_1,H_2$，统一成立\n$$\nN_6(c,a_1,a_2;H_1,H_2)\n\\le C_{A,\\varepsilon}c^\\varepsilon\n\\left(H_2^2+\\frac{(H_1H_2)^3}{c^3}\\right).\n$$\n这是 (6.2) 的 $q=6$ 情形。命题 6.2 给出较弱的上界，其中第二项为 $(H_1H_2)^2/c$。紧随其后的评注说明，$H_1^2\\ll c$ 或 $H_1,H_2\\asymp c$ 时可推出猜想的上界。介于这两个区间之间的范围仍需统一估计。",
+      "title": "Pascadi 猜想 6.1 的六字母回返词计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-042552-CA1D-PascadiSixLetterReturnWords",
+  "review_scope": {
+    "boundary_cases": "The modulus one, composite centers, nonintegral widths, equal widths, integral endpoints, zero letters and repeated residues all have their source meanings.",
+    "correspondence": {
+      "conclusion": "For q = 6 equation (6.2) requires the count to be at most C c^ε (H₂² + (H₁H₂)³/c³).",
+      "correspondence": "Multiplying T^x and S gives step, whose determinant is one. Uniqueness of the scalar center witness and exact floor-interval membership give the same integer-tuple count. The two languages agree with the frozen Lean target.",
+      "definitions": "Equations (3.15), (3.16), and (3.18) give PSL₂, its full scalar kernel, and T and S. The frozen texts and Lean use the six ordered signed integer letters with alternating parameters.",
+      "hypotheses": "The modulus is any positive natural number. The two residues are units and the real widths satisfy 1 ≤ H₁ ≤ H₂ ≤ Ac for fixed A ≥ 1. For every ε > 0, C is chosen before these varying data.",
+      "reviewer": "site-review-yyGwCURANjiQvOzGVW_4n6djXoeyktbUZkHr5ho-GbA",
+      "scope": "The all-even-length conjecture implies this case. The source highlights the middle range for q = 6, 8, 10. The six-letter statement preserves the full width interval, with partial results credited at their actual scope.",
+      "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2, §6, Conjecture 6.1 at q = 6, equations (6.1) and (6.2), with the median-range remark at Thmremarkx16.p2.1."
+    },
+    "dependencies": "The exact Git Target.lean elaborated under Lean 4.35.0, Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679, and the matching pinned Mathlib dependency cache. It uses elementary matrix operations, residue rings, real powers and finite boxes.",
+    "domains": "The residue ring is ZMod c with c positive. Widths and constants are real, the indices are Fin 6, and the letters are integers before reduction.",
+    "nonvacuity": "For c > 0 and both coefficients equal to one, H₁ = H₂ = 1 is admissible, and the all-zero tuple has product S⁶ = −I.",
+    "preparer": "site-publication-c028685df3b26840896ff7ac288b49197795f907",
+    "reviewer": "site-review-yyGwCURANjiQvOzGVW_4n6djXoeyktbUZkHr5ho-GbA",
+    "source_sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb",
+    "target_digest": "088c675243207a602fba1ef5fdb0366ca84040986a5f5ad64703fc87cd6e3058"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "§6, Conjecture 6.1, equations (6.1)–(6.2), and the following median-range remark, at q=6. The partial upper bound is Proposition 6.2 and equation (6.3).",
+    "path": "README.md",
+    "prior_credit": "Pascadi proves the weaker six-letter upper bound in Proposition 6.2, and the following remark derives the conjectured bound when the smaller width squared is O(c) or both widths are comparable to c. Lemma A.3 gives the lower bound and Lemma A.1 addresses q=2,4. TrureTuring at the cited revision proves a fixed-middle completion bound and a restricted prime-cube count, with the latter uniform in the units and summed over the full scalar center. The full q=6 upper bound is open in the cited source.",
+    "revision": "c028685df3b26840896ff7ac288b49197795f907",
+    "sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb"
+  },
+  "source_digest": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb",
+  "sources": {
+    "README.md": {
+      "sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Int.Interval\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Data.ZMod.Basic\n\n/-- The matrix lift of `T^x S`, where `T` is the upper unipotent translation. -/\ndef PascadiSix.step {c : ℕ} (x : ZMod c) : Matrix (Fin 2) (Fin 2) (ZMod c) :=\n  !![x, -1; 1, 0]\n\n/-- The positions in the ordered integer tuple are indexed from zero. -/\ndef PascadiSix.word {c : ℕ} (a₁ a₂ : ZMod c) (h : Fin 6 → ℤ) :\n    Matrix (Fin 2) (Fin 2) (ZMod c) :=\n  step (a₁ * (h 0 : ZMod c)) * step (a₂ * (h 1 : ZMod c)) *\n    step (a₁ * (h 2 : ZMod c)) * step (a₂ * (h 3 : ZMod c)) *\n    step (a₁ * (h 4 : ZMod c)) * step (a₂ * (h 5 : ZMod c))\n\n/-- Identity in the quotient of `SL₂` by its full center. -/\ndef PascadiSix.isReturn {c : ℕ} (a₁ a₂ : ZMod c) (h : Fin 6 → ℤ) : Prop :=\n  ∃ γ : ZMod c, γ ^ 2 = 1 ∧ word a₁ a₂ h = !![γ, 0; 0, γ]\n\n/-- Count the signed integer tuples in the alternating closed box. -/\nnoncomputable def PascadiSix.returnCount {c : ℕ} (a₁ a₂ : ZMod c) (H₁ H₂ : ℝ) : ℕ := by\n  classical\n  let box := Fintype.piFinset fun i : Fin 6 =>\n    let H := if i.val % 2 = 0 then H₁ else H₂\n    Finset.Icc (-⌊H⌋) ⌊H⌋\n  exact (box.filter (isReturn a₁ a₂)).card\n\n/-- Pascadi, Conjecture 6.1 at `q = 6`, with a fixed upper width ratio `A`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A ε : ℝ), 1 ≤ A → 0 < ε →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (c : ℕ) (a₁ a₂ : ZMod c) (H₁ H₂ : ℝ),\n        0 < c → IsUnit a₁ → IsUnit a₂ →\n        1 ≤ H₁ → H₁ ≤ H₂ → H₂ ≤ A * (c : ℝ) →\n        (PascadiSix.returnCount a₁ a₂ H₁ H₂ : ℝ) ≤\n          C * (c : ℝ) ^ ε * (H₂ ^ 2 + (H₁ * H₂) ^ 3 / (c : ℝ) ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "088c675243207a602fba1ef5fdb0366ca84040986a5f5ad64703fc87cd6e3058"
+  },
+  "target_id": "proposition"
+}

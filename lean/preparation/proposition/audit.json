@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive modulus domain includes c = 1 and all composite moduli. The case c = 0 is excluded.",
+      "clause": "coefficient-domain",
+      "conclusion": "Every ordered pair of units modulo every positive modulus is included.",
+      "definitions": "ZMod c represents the residue ring and IsUnit characterizes membership in its multiplicative unit group.",
+      "dependencies": "Mathlib.Data.ZMod.Basic supplies the residue ring and the images of the integer letters.",
+      "hypotheses": "Only c > 0 and the separate unit assumptions on a₁ and a₂ are imposed on the coefficient data.",
+      "nonvacuity": "The pair (1, 1) is available at every positive modulus, including the trivial ring at c = 1.",
+      "quantifiers": "The modulus c and both coefficients are universally quantified after choosing a uniform constant.",
+      "scope_and_credit": "Pascadi v2 §6 Conjecture 6.1 and Proposition 6.2 both quantify over these moduli and coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity T^c = I ensures any integer lift of a residue exponent gives the same result.",
+      "clause": "alternating-word",
+      "conclusion": "The six matrices are multiplied in increasing index order, implementing the product in equation (6.1).",
+      "definitions": "Multiplying the displayed unipotent T^x by S gives the matrix with rows (x, −1) and (1, 0). Its determinant is one.",
+      "dependencies": "The Lean matrix notation and multiplication are supplied by Mathlib. Associativity is valid over every ZMod c.",
+      "hypotheses": "The coefficient of h_i switches with parity, starting at a₁, and integer coordinates are cast to ZMod c when evaluating the word.",
+      "nonvacuity": "With all h_i = 0, each factor is S and the six-factor product is the central matrix −I.",
+      "quantifiers": "The product is computed for each labelled six-tuple of integer letters and for both given unit coefficients.",
+      "scope_and_credit": "Pascadi v2 §3.4 equation (3.18) defines T and S. Section 6 equation (6.1) gives the alternating product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo eight, γ = 3 is a square root of one. The word on (−2,−2,0,0,2,2) with both coefficients one has product 3I.",
+      "clause": "full-center",
+      "conclusion": "The existential test is equivalent to the word representing the identity in the specified projective quotient.",
+      "definitions": "The kernel of SL₂(R) → PSL₂(R) is its full center. Equations (3.15) and (3.16) identify this kernel with those scalar matrices.",
+      "dependencies": "The scalar is determined by the top-left entry and the existential test contributes a Boolean membership decision to the filter.",
+      "hypotheses": "Every word factor has determinant one and the scalar criterion works over the composite residue ring as well.",
+      "nonvacuity": "For even length the all-zero tuple gives γ = −1, which always squares to one.",
+      "quantifiers": "Each word qualifies if there exists a scalar γ in the residue ring whose square is one and whose scalar matrix equals the product.",
+      "scope_and_credit": "Pascadi v2 §3.4 equations (3.15)–(3.16) define this quotient and the full center for all positive moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integral endpoints, negative entries, zero, and distinct coordinatewise-congruent tuples are all retained.",
+      "clause": "signed-integer-box",
+      "conclusion": "The product finset and its central-return filter count each actual integer tuple once.",
+      "definitions": "For an integer h and nonnegative real H, |h| ≤ H holds exactly for −⌊H⌋ ≤ h ≤ ⌊H⌋. Zero-based even indices are the paper’s odd positions.",
+      "dependencies": "Mathlib real floors, integer Finset.Icc, and Fintype.piFinset implement the six finite coordinate domains.",
+      "hypotheses": "The lower bounds on the ordered real widths give nonnegative symmetric intervals. Only a₁ and a₂ are required to be units.",
+      "nonvacuity": "At H₁ = H₂ = 1, all coordinates range over −1, 0 and 1. The all-zero tuple survives the return filter.",
+      "quantifiers": "The count ranges over all six labelled integer coordinates with their own closed intervals.",
+      "scope_and_credit": "Pascadi v2 §6 equation (6.1) bounds integer letters by parity. The two units only affect the word and do not rescale the box.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both width inequalities include equality and the denominator c³ is positive for each admitted modulus.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The numeric count after casting to ℝ is bounded by C c^ε times the sum in equation (6.2) at q = 6.",
+      "definitions": "For a fixed length q = 6, (q − 2)/2 = 2 and q/2 = 3. Mathlib real exponentiation represents c^ε.",
+      "dependencies": "Pascadi v2 §3.1 uses the every-ε formulation of the subpower factor. Lean checks the target declaration as Prop.",
+      "hypotheses": "The order 1 ≤ H₁ ≤ H₂ and the fixed proportional bound H₂ ≤ Ac express the width range in §6.",
+      "nonvacuity": "For every c > 0 one may take H₁ = H₂ = 1 and both units equal to one under every allowed A.",
+      "quantifiers": "First fix A ≥ 1 and ε > 0, then choose C > 0 uniformly for every modulus, both units and both widths.",
+      "scope_and_credit": "Pascadi poses the all-even-q conjecture and explicitly discusses q = 6 in the following remark. Proposition 6.2 proves a weaker upper bound and Lemma A.3 gives the lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7a8b260f42d171f514ceed7479820023c3d6c50ef41762580fe6ef36753ff1d",
+  "repository": "lean4human/L4H-20261208-042552-CA1D-PascadiSixLetterReturnWords",
+  "reviewer_operation": "site-review-yyGwCURANjiQvOzGVW_4n6djXoeyktbUZkHr5ho-GbA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equations (6.1)–(6.2) at q = 6 are accounted for by the five byte-anchored clauses and by the independent comparison with §3.1 and §3.4. The complete set of positive moduli, both independent units, the fixed-proportion width range, the full center, the indexed integer box, and the uniform subpower upper bound occur in both published languages and in Lean. Section 2.4 equation (2.3) uses thresholds p³ modulo p² and p⁴ modulo p for the asymptotic argument at unit coefficients one and equal widths p. Proposition 6.2 gives scales p^(2+o(1)) and p^(3+o(1)), respectively. The literal inequalities with constant one fail at p = 2. Section 6 asks the broader asymptotic statement, which remains an open-question target on the checked evidence.",
+  "source_digest": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb",
+  "target_id": "proposition"
+}
