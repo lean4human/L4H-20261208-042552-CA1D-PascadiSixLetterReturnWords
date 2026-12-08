@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042552-CA1D-PascadiSixLetterReturnWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c$ be a positive integer and $R=\\mathbb Z/c\\mathbb Z$. Put\n$$\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\qquad (x\\in R).\n$$\nUse $\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))$, where the full center consists of the matrices $\\gamma I$ with $\\gamma\\in R$ and $\\gamma^2=1$.\n\nFor $a_1,a_2\\in R^\\times$ and real $1\\le H_1\\le H_2$, let $N_6(c,a_1,a_2;H_1,H_2)$ count the ordered integer tuples $(h_1,\\ldots,h_6)$ with $|h_i|\\le H_1$ for odd $i$ and $|h_i|\\le H_2$ for even $i$ that satisfy\n$$\nT^{a_1 h_1}S\\,T^{a_2 h_2}S\\,T^{a_1 h_3}S\\,T^{a_2 h_4}S\\,T^{a_1 h_5}S\\,T^{a_2 h_6}S=I\n\\quad\\text{in }\\mathrm{PSL}_2(R).\n$$\nThe exponents are taken in $R$. Distinct integer tuples count separately even when their coordinate residues coincide.\n\nPascadi conjectures that for every fixed $A\\ge1$ and every $\\varepsilon>0$ there is $C_{A,\\varepsilon}>0$ such that, uniformly for all $c,a_1,a_2,H_1,H_2$ as above with $H_2\\le Ac$,\n$$\nN_6(c,a_1,a_2;H_1,H_2)\n\\le C_{A,\\varepsilon}c^\\varepsilon\n\\left(H_2^2+\\frac{(H_1H_2)^3}{c^3}\\right).\n$$\nThis is the $q=6$ case of (6.2). Proposition 6.2 proves the weaker bound with $(H_1H_2)^2/c$ in the second term. The remark after it obtains the conjectured bound when $H_1^2\\ll c$ or when $H_1,H_2\\asymp c$. The intervening range still requires a uniform estimate.",
+          "title": "Pascadi’s Conjecture 6.1 for six-letter return words",
+          "value": "The six-letter count controls the sixth moment used in Pascadi’s non-abelian amplification argument for bilinear Kloosterman sums. Appendix A, Lemma A.3 supplies the matching lower scale. The upper bound tests whether the diagonal and volume contributions account for all returns up to a subpower factor."
+        },
+        "zh": {
+          "statement": "设 $c$ 为任意正整数，$R=\\mathbb Z/c\\mathbb Z$。设\n$$\nT^x=\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix},\\qquad\nS=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\qquad (x\\in R).\n$$\n采用全中心商 $\\mathrm{PSL}_2(R)=\\mathrm{SL}_2(R)/Z(\\mathrm{SL}_2(R))$，其中全中心由满足 $\\gamma\\in R$、$\\gamma^2=1$ 的标量矩阵 $\\gamma I$ 组成。\n\n给定 $a_1,a_2\\in R^\\times$ 和实数 $1\\le H_1\\le H_2$，令 $N_6(c,a_1,a_2;H_1,H_2)$ 表示满足下式的有序整数元组 $(h_1,\\ldots,h_6)$ 的数目，奇数位置满足 $|h_i|\\le H_1$，偶数位置满足 $|h_i|\\le H_2$。\n$$\nT^{a_1 h_1}S\\,T^{a_2 h_2}S\\,T^{a_1 h_3}S\\,T^{a_2 h_4}S\\,T^{a_1 h_5}S\\,T^{a_2 h_6}S=I\n\\quad\\text{于 }\\mathrm{PSL}_2(R).\n$$\n指数在 $R$ 中取值。逐坐标同余的不同整数元组分别计数。\n\nPascadi 猜想，对每个固定的 $A\\ge1$ 及每个 $\\varepsilon>0$，存在 $C_{A,\\varepsilon}>0$，使得对上述满足 $H_2\\le Ac$ 的所有 $c,a_1,a_2,H_1,H_2$，统一成立\n$$\nN_6(c,a_1,a_2;H_1,H_2)\n\\le C_{A,\\varepsilon}c^\\varepsilon\n\\left(H_2^2+\\frac{(H_1H_2)^3}{c^3}\\right).\n$$\n这是 (6.2) 的 $q=6$ 情形。命题 6.2 给出较弱的上界，其中第二项为 $(H_1H_2)^2/c$。紧随其后的评注说明，$H_1^2\\ll c$ 或 $H_1,H_2\\asymp c$ 时可推出猜想的上界。介于这两个区间之间的范围仍需统一估计。",
+          "title": "Pascadi 猜想 6.1 的六字母回返词计数",
+          "value": "六字母回返词计数控制 Pascadi 的非阿贝尔放大法中用于估计 Kloosterman 双线性和的第六矩。附录 A 的引理 A.3 给出相应阶的下界。猜想的上界检验对角项和体积项是否已能在次幂因子以内控制全部回返。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "§6, Conjecture 6.1, equations (6.1)–(6.2), and the following median-range remark, at q=6. The partial upper bound is Proposition 6.2 and equation (6.3).",
+        "path": "README.md",
+        "prior_credit": "Pascadi proves the weaker six-letter upper bound in Proposition 6.2, and the following remark derives the conjectured bound when the smaller width squared is O(c) or both widths are comparable to c. Lemma A.3 gives the lower bound and Lemma A.1 addresses q=2,4. TrureTuring at the cited revision proves a fixed-middle completion bound and a restricted prime-cube count, with the latter uniform in the units and summed over the full scalar center. The full q=6 upper bound is open in the cited source.",
+        "revision": "c028685df3b26840896ff7ac288b49197795f907",
+        "sha256": "0f066ffccc889ecc5ee299c9a5c4c00923035f79b90d4002ea0d46c819dccceb"
+      },
+      "state": "preparing",
+      "target_digest": "088c675243207a602fba1ef5fdb0366ca84040986a5f5ad64703fc87cd6e3058"
+    }
+  }
 }
